@@ -1,3 +1,9 @@
+## [1.34.0](https://github.com/stjudecloud/docs/compare/v1.33.0...v1.34.0) (2026-12-14)
+
+### Features (New)
+
+* fix DAU ([3bb3308](https://github.com/stjudecloud/docs/commit/3bb3308fca59a3d9fe0c433bf6dbfa45fcdc5be7))
+
 ## [1.33.0](https://github.com/stjudecloud/docs/compare/v1.32.1...v1.33.0) (2026-11-20)
 
 ### Bug Fixes
