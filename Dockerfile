@@ -15,14 +15,12 @@ RUN --mount=type=cache,id=pnpm,target=/pnpm/store \
 
 COPY --link . .
 
-# These are baked into the static site at build time; setting them when the
-# container starts has no effect.
-ARG NUXT_UI_PRO_LICENSE
+# The site URL is baked into the static site at build time.
 ARG NUXT_PUBLIC_SITE_URL=https://docs.stjude.cloud
-ENV NUXT_UI_PRO_LICENSE=${NUXT_UI_PRO_LICENSE} \
-    NUXT_PUBLIC_SITE_URL=${NUXT_PUBLIC_SITE_URL}
+ENV NUXT_PUBLIC_SITE_URL=${NUXT_PUBLIC_SITE_URL}
 
-RUN pnpm generate
+RUN --mount=type=secret,id=nuxt_ui_pro_license,env=NUXT_UI_PRO_LICENSE,required=true \
+    pnpm generate
 
 # The site is fully static (`nuxt generate`), so serve it with nginx rather than Node.
 FROM nginx:1.31.9-alpine
