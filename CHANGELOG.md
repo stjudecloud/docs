@@ -1,3 +1,13 @@
+## [1.34.1](https://github.com/stjudecloud/docs/compare/v1.34.0...v1.34.1) (2026-12-22)
+
+### Bug Fixes
+
+* prerenders page data to correct page keys ([#204](https://github.com/stjudecloud/docs/issues/204)) ([b032288](https://github.com/stjudecloud/docs/commit/b032288c36d9763fc3653a82ae2cbfb5596e8887))
+
+### Test
+
+* **ci:** add Docs to Flux dispatch probe ([#202](https://github.com/stjudecloud/docs/issues/202)) ([8f11159](https://github.com/stjudecloud/docs/commit/8f11159cc582c84584b4b22cfae6efc8a7c91acd))
+
 ## [1.34.0](https://github.com/stjudecloud/docs/compare/v1.33.0...v1.34.0) (2026-12-14)
 
 ### Features (New)
