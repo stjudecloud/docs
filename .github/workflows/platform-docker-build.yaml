@@ -15,3 +15,6 @@ jobs:
     with:
       workflow: platform-docker-build.yaml
       payload: ${{ format('{{"source_sha":"{0}","branch":"{1}"}}', github.sha, github.ref_name) }}
+    secrets:
+      STJUDEDEV_APP_ID: ${{ secrets.STJUDEDEV_APP_ID }}
+      STJUDEDEV_APP_PEM: ${{ secrets.STJUDEDEV_APP_PEM }}
