@@ -9,11 +9,11 @@
      <img alt="Status"
           src="https://img.shields.io/badge/status-active-success.svg" />
    </a>
-   <a href="https://github.com/stjudecloud/docs" target="_blank">
-     <img alt="Github Issues"
+   <a href="https://github.com/stjudecloud/docs/issues" target="_blank">
+     <img alt="GitHub Issues"
           src="https://img.shields.io/github/issues/stjudecloud/docs"  />
    </a>
-   <a href="https://github.com/stjude/stjudecloud/docs"  target="_blank">
+   <a href="https://github.com/stjudecloud/docs/pulls"  target="_blank">
      <img alt="GitHub pull requests"
           src="https://img.shields.io/github/issues-pr/stjudecloud/docs">
    </a>
