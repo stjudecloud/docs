@@ -21,7 +21,6 @@ jobs:
   dispatch:
     if: github.repository == 'stjudecloud/docs' && (github.ref == 'refs/heads/platform-onboard' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
-    environment: docs-platform-dispatch
     steps:
       - name: Generate the deployment repo token
         id: deployment-token

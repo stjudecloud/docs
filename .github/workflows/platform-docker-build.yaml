@@ -6,6 +6,7 @@ on:
     paths-ignore:
       - deploy/**
       - CHANGELOG.md
+  workflow_dispatch:
 
 permissions: {}
 

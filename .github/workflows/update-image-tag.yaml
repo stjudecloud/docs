@@ -4,22 +4,28 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: Docs environment to update
+        description: Target environment (dev, staging, or prod)
         required: true
         type: choice
-        options: [dev, staging, prod]
+        default: prod
+        options:
+          - dev
+          - staging
+          - prod
       tag:
-        description: Published Docs version
-        required: true
-        type: string
-      service:
-        description: Component name
+        description: Image tag to deploy (e.g. v1.35.0)
         required: true
         type: string
       branch:
-        description: Public Docs deployment branch
+        description: Deployment branch containing deploy/docs
         required: true
         type: string
+        default: main
+      service:
+        description: Component claim name
+        required: false
+        type: string
+        default: docs
 
 permissions: {}
 

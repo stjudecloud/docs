@@ -4,21 +4,25 @@ on:
   workflow_dispatch:
     inputs:
       subscription:
-        description: Platform subscription
-        required: true
+        description: "Azure subscription (nonprod or prod)"
+        required: false
         type: string
+        default: prod
       branch:
-        description: Public Docs source branch
+        description: Deployment branch to release
         required: true
         type: string
+        default: main
       service:
-        description: Component name
-        required: true
+        description: Component release name
+        required: false
         type: string
+        default: docs
       docker_context:
-        description: Component Docker context
-        required: true
+        description: Docker build context for the released component
+        required: false
         type: string
+        default: .
 
 permissions: {}
 
