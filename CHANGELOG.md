@@ -1,3 +1,14 @@
+## [1.35.0](https://github.com/stjudecloud/docs/compare/v1.34.0...v1.35.0) (2026-12-23)
+
+### Features (New)
+
+* **ci:** add platform onboarding workflows and Application claims ([#205](https://github.com/stjudecloud/docs/issues/205)) ([90ee8b3](https://github.com/stjudecloud/docs/commit/90ee8b30cfd6ee05b10385775cc19013607e5cd2)), closes [#202](https://github.com/stjudecloud/docs/issues/202) [#203](https://github.com/stjudecloud/docs/issues/203) [#204](https://github.com/stjudecloud/docs/issues/204)
+* prepare docs for nonprod dev onboarding ([a7c4dda](https://github.com/stjudecloud/docs/commit/a7c4ddac01adb4915c66930a44e0724ac95d0948))
+
+### Documentation Updates
+
+* fix GitHub capitalization and badge URLs in README ([79b4104](https://github.com/stjudecloud/docs/commit/79b4104ff696f09f6041ae95b2315fe84aecdff3))
+
 ## [1.34.0](https://github.com/stjudecloud/docs/compare/v1.33.0...v1.34.0) (2026-12-14)
 
 ### Features (New)
