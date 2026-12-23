@@ -5,7 +5,7 @@ metadata:
 spec:
   container:
     image:
-      tag: PLACEHOLDER_VALUE
+      tag: platform-onboard-79b4104-2
   resources:
     route:
       host:
