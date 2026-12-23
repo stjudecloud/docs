@@ -10,15 +10,19 @@ definePageMeta({
 const route = useRoute()
 const { toc, seo } = useAppConfig()
 
-const { data: page } = await useAsyncData(route.path, () => queryContent(route.path).findOne())
+// `/page` and `/page/` are prerendered to the same files, so their data must use
+// the same keys. Otherwise the payload may not match the HTML, causing a 404.
+const path = withoutTrailingSlash(route.path)
+
+const { data: page } = await useAsyncData(path, () => queryContent(path).findOne())
 if (!page.value) {
   throw createError({ statusCode: 404, statusMessage: 'Page not found', fatal: true })
 }
 
-const { data: surround } = await useAsyncData(`${route.path}-surround`, () => queryContent()
+const { data: surround } = await useAsyncData(`${path}-surround`, () => queryContent()
   .where({ _extension: 'md', navigation: { $ne: false } })
   .only(['title', 'description', '_path'])
-  .findSurround(withoutTrailingSlash(route.path))
+  .findSurround(path)
 )
 
 useSeoMeta({
