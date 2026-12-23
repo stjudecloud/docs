@@ -1,0 +1,13 @@
+apiVersion: platform.stjude.dev/v1alpha1
+kind: Application
+metadata:
+  name: stjudecloud-docs
+spec:
+  container:
+    image:
+      tag: pending-release
+  resources:
+    route:
+      host:
+        subdomain: docs
+        domain: stjude.cloud
