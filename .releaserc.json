@@ -1,0 +1,22 @@
+{
+  "branches": ["main", "platform-onboard"],
+  "preset": "conventionalcommits",
+  "releaseRules": [
+    { "type": "build", "release": "patch" },
+    { "type": "perf", "release": "minor" },
+    { "type": "revise", "release": "minor" }
+  ],
+  "releaseNotes": {
+    "types": [
+      { "type": "feat", "section": "Features (New)" },
+      { "type": "fix", "section": "Bug Fixes" },
+      { "type": "docs", "section": "Documentation Updates" },
+      { "type": "style", "section": "Style Updates" },
+      { "type": "refactor", "section": "Code Refactoring" },
+      { "type": "revise", "section": "Features (Revisions)" },
+      { "type": "perf", "section": "Performance Improvements" },
+      { "type": "test", "section": "Test" },
+      { "type": "ci", "section": "CI" }
+    ]
+  }
+}
