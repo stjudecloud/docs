@@ -5,7 +5,7 @@ metadata:
 spec:
   container:
     image:
-      tag: PLACEHOLDER_VALUE
+      tag: v1.35.0
   resources:
     route:
       host:
