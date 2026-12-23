@@ -2,6 +2,27 @@ name: Publish Release
 
 on:
   workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch containing the component release configuration
+        required: false
+        type: string
+        default: main
+      subscription:
+        description: Azure subscription (nonprod or prod)
+        required: false
+        type: string
+        default: prod
+      service:
+        description: Component release name
+        required: false
+        type: string
+        default: docs
+      docker_context:
+        description: Docker build context for the released component
+        required: false
+        type: string
+        default: .
 
 permissions:
   contents: read
