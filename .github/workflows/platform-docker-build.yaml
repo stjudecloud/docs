@@ -11,25 +11,10 @@ permissions: {}
 
 jobs:
   dispatch:
-    if: github.repository == 'stjudecloud/docs' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    environment: docs-build-dispatch
-    steps:
-      - name: Generate the deployment repo token
-        id: deployment-token
-        uses: actions/create-github-app-token@v2
-        with:
-          app-id: ${{ secrets.STJUDEDEV_APP_ID }}
-          private-key: ${{ secrets.STJUDEDEV_APP_PEM }}
-          owner: stjudecloud
-          repositories: docs-deployment
-          permission-actions: write
-      - name: Dispatch the internal build
-        shell: bash
-        env:
-          GH_TOKEN: ${{ steps.deployment-token.outputs.token }}
-        run: |
-          jq -n --arg sha "$GITHUB_SHA" '{ref:"main",inputs:{source_sha:$sha}}' |
-            gh api --method POST \
-              repos/stjudecloud/docs-deployment/actions/workflows/platform-docker-build.yaml/dispatches \
-              --input -
+    uses: ./.github/workflows/dispatch-platform-workflow.yaml
+    with:
+      workflow: platform-docker-build.yaml
+      payload: ${{ format('{{"source_sha":"{0}"}}', github.sha) }}
+    secrets:
+      STJUDEDEV_APP_ID: ${{ secrets.STJUDEDEV_APP_ID }}
+      STJUDEDEV_APP_PEM: ${{ secrets.STJUDEDEV_APP_PEM }}

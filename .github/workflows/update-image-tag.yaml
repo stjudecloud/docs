@@ -1,0 +1,34 @@
+name: Update Image Tag
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Docs environment to update
+        required: true
+        type: choice
+        options: [staging, prod]
+      tag:
+        description: Published Docs version
+        required: true
+        type: string
+      service:
+        description: Component name
+        required: true
+        type: string
+      branch:
+        description: Public Docs deployment branch
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  dispatch:
+    uses: ./.github/workflows/dispatch-platform-workflow.yaml
+    with:
+      workflow: update-image-tag.yaml
+      payload: ${{ toJSON(inputs) }}
+    secrets:
+      STJUDEDEV_APP_ID: ${{ secrets.STJUDEDEV_APP_ID }}
+      STJUDEDEV_APP_PEM: ${{ secrets.STJUDEDEV_APP_PEM }}
