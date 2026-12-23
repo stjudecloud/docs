@@ -7,7 +7,7 @@ on:
         description: Docs environment to update
         required: true
         type: choice
-        options: [staging, prod]
+        options: [dev, staging, prod]
       tag:
         description: Published Docs version
         required: true
@@ -29,6 +29,3 @@ jobs:
     with:
       workflow: update-image-tag.yaml
       payload: ${{ toJSON(inputs) }}
-    secrets:
-      STJUDEDEV_APP_ID: ${{ secrets.STJUDEDEV_APP_ID }}
-      STJUDEDEV_APP_PEM: ${{ secrets.STJUDEDEV_APP_PEM }}

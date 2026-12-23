@@ -28,6 +28,3 @@ jobs:
     with:
       workflow: release.yaml
       payload: ${{ toJSON(inputs) }}
-    secrets:
-      STJUDEDEV_APP_ID: ${{ secrets.STJUDEDEV_APP_ID }}
-      STJUDEDEV_APP_PEM: ${{ secrets.STJUDEDEV_APP_PEM }}

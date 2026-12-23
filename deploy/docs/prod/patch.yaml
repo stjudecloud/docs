@@ -5,7 +5,7 @@ metadata:
 spec:
   container:
     image:
-      tag: pending-release
+      tag: PLACEHOLDER_VALUE
   resources:
     route:
       host:

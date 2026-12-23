@@ -9,17 +9,12 @@ on:
       payload:
         required: true
         type: string
-    secrets:
-      STJUDEDEV_APP_ID:
-        required: true
-      STJUDEDEV_APP_PEM:
-        required: true
 
 permissions: {}
 
 jobs:
   dispatch:
-    if: github.repository == 'stjudecloud/docs' && github.ref == 'refs/heads/main'
+    if: github.repository == 'stjudecloud/docs' && (github.ref == 'refs/heads/platform-onboard' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     environment: docs-platform-dispatch
     steps:
@@ -27,8 +22,8 @@ jobs:
         id: deployment-token
         uses: actions/create-github-app-token@v2
         with:
-          app-id: ${{ secrets.STJUDEDEV_APP_ID }}
-          private-key: ${{ secrets.STJUDEDEV_APP_PEM }}
+          app-id: ${{ secrets.DOCS_DISPATCH_APP_ID }}
+          private-key: ${{ secrets.DOCS_DISPATCH_APP_PEM }}
           owner: stjudecloud
           repositories: docs-deployment
           permission-actions: write

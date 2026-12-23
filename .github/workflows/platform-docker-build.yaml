@@ -2,7 +2,7 @@ name: Platform Docker Build
 
 on:
   push:
-    branches: [main]
+    branches: [platform-onboard, main]
     paths-ignore:
       - deploy/**
       - CHANGELOG.md
@@ -14,7 +14,4 @@ jobs:
     uses: ./.github/workflows/dispatch-platform-workflow.yaml
     with:
       workflow: platform-docker-build.yaml
-      payload: ${{ format('{{"source_sha":"{0}"}}', github.sha) }}
-    secrets:
-      STJUDEDEV_APP_ID: ${{ secrets.STJUDEDEV_APP_ID }}
-      STJUDEDEV_APP_PEM: ${{ secrets.STJUDEDEV_APP_PEM }}
+      payload: ${{ format('{{"source_sha":"{0}","branch":"{1}"}}', github.sha, github.ref_name) }}
