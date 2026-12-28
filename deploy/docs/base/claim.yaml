@@ -1,0 +1,21 @@
+apiVersion: platform.stjude.dev/v1alpha1
+kind: Application
+metadata:
+  name: stjudecloud-docs
+spec:
+  container:
+    name: docs
+    image:
+      repository: stjudecloud/docs
+    securityContext:
+      runAsNonRoot: true
+    livenessProbe:
+      httpGet:
+        path: /overview
+    readinessProbe:
+      httpGet:
+        path: /overview
+  service:
+    ports:
+      http:
+        port: 3000

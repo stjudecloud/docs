@@ -1,0 +1,70 @@
+name: Pull Request
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - app/**
+      - assets/**
+      - content/**
+      - public/**
+      - server/**
+      - .dockerignore
+      - .npmrc
+      - Dockerfile
+      - nuxt.config.ts
+      - nuxt.schema.ts
+      - package.json
+      - pnpm-lock.yaml
+      - tailwind.config.ts
+      - tsconfig.json
+      - .github/workflows/pull-request.yaml
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  docker-build:
+    name: Docker Build
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64
+          tags: stjudecloud/docs:pr-${{ github.event.number }}-${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          pull: true
+          push: false
+          load: true
+          secrets: |
+            nuxt_ui_pro_license=${{ secrets.NUXT_UI_PRO_LICENSE }}
+
+      - name: Smoke-test image
+        env:
+          IMAGE_TAG: pr-${{ github.event.number }}-${{ github.sha }}
+        run: |
+          docker run --detach --rm --name docs-pr -p 127.0.0.1:3000:3000 "stjudecloud/docs:${IMAGE_TAG}"
+          trap 'docker stop docs-pr >/dev/null' EXIT
+          test "$(curl --retry 10 --retry-connrefused --retry-delay 1 --max-time 5 --fail --silent --show-error \
+            -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/overview)" = 200
+          test "$(curl -sS -o /dev/null -w '%{http_code}:%{redirect_url}' http://127.0.0.1:3000/)" = \
+            '307:http://127.0.0.1:3000/overview'
+          test "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/missing-pr-smoke-test)" = 404

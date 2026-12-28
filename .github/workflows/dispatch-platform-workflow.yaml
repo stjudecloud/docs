@@ -19,7 +19,7 @@ permissions: {}
 
 jobs:
   dispatch:
-    if: github.repository == 'stjudecloud/docs' && (github.ref == 'refs/heads/platform-onboard' || github.ref == 'refs/heads/main')
+    if: github.repository == 'stjudecloud/docs' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Generate the deployment repo token
