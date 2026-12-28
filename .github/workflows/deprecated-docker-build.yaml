@@ -1,38 +1,7 @@
-name: Docker Build
+name: "Deprecated: Legacy Docker Build"
 
 on:
-  pull_request:
-    branches:
-      - main
-    paths:
-      - app/**
-      - assets/**
-      - content/**
-      - public/**
-      - server/**
-      - Dockerfile
-      - nuxt.config.ts
-      - nuxt.schema.ts
-      - package.json
-      - pnpm-lock.yaml
-      - tailwind.config.ts
-      - tsconfig.json
-  push:
-    branches:
-      - main
-    paths:
-      - app/**
-      - assets/**
-      - content/**
-      - public/**
-      - server/**
-      - Dockerfile
-      - nuxt.config.ts
-      - nuxt.schema.ts
-      - package.json
-      - pnpm-lock.yaml
-      - tailwind.config.ts
-      - tsconfig.json
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -84,8 +53,8 @@ jobs:
           cache-to: type=gha,mode=max
           pull: true
           push: true
-          build-args: |
-            NUXT_UI_PRO_LICENSE=${{ secrets.NUXT_UI_PRO_LICENSE }}
+          secrets: |
+            nuxt_ui_pro_license=${{ secrets.NUXT_UI_PRO_LICENSE }}
           labels: |
             org.opencontainers.image.title=${{ env.REPOSITORY }}
             org.opencontainers.image.url=${{ env.LABEL_URL }}
