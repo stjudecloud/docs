@@ -1,3 +1,5 @@
+## [1.35.1](https://github.com/stjudecloud/docs/compare/docs@1.35.0...docs@1.35.1) (2026-12-28)
+
 ## [1.35.0](https://github.com/stjudecloud/docs/compare/v1.34.0...v1.35.0) (2026-12-23)
 
 ### Features (New)
