@@ -5,7 +5,7 @@ metadata:
 spec:
   container:
     image:
-      tag: v1.35.0
+      tag: v1.35.1
   resources:
     route:
       host:
