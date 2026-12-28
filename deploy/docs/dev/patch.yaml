@@ -5,7 +5,7 @@ metadata:
 spec:
   container:
     image:
-      tag: platform-onboard-79b4104-2
+      tag: main-ac08ad1-3
   resources:
     route:
       host:
