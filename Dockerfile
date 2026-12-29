@@ -23,7 +23,7 @@ RUN --mount=type=secret,id=nuxt_ui_pro_license,env=NUXT_UI_PRO_LICENSE,required=
     pnpm generate
 
 # The site is fully static (`nuxt generate`), so serve it with nginx rather than Node.
-FROM nginx:1.31.9-alpine
+FROM nginx:1.31.11-alpine
 
 # The official image starts nginx as root. Run it unprivileged instead (as the
 # now-archived nginxinc/nginx-unprivileged image did): no `user` directive, and
